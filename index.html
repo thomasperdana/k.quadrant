@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Dad's CASHFLOW Quadrant - A Comprehensive Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0a0e27;
+            --secondary-dark: #151933;
+            --accent: #4a6bff;
+            --accent-light: #6b82ff;
+            --text-primary: #e0e6ff;
+            --text-secondary: #a0a9cc;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --gradient: linear-gradient(135deg, #4a6bff 0%, #6b82ff 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Quadrant Section */
+        .quadrant-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Quadrant Grid */
+        .quadrant-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .quadrant-card {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quadrant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .quadrant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(74, 107, 255, 0.2);
+        }
+
+        .quadrant-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quadrant-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: white;
+        }
+
+        .e-icon { background: linear-gradient(135deg, #4ade80, #22c55e); }
+        .s-icon { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .b-icon { background: linear-gradient(135deg, #4a6bff, #2563eb); }
+        .i-icon { background: linear-gradient(135deg, #f87171, #ef4444); }
+
+        .quadrant-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quadrant-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .quadrant-details {
+            margin-top: 1.5rem;
+        }
+
+        .detail-item {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .detail-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Visual Quadrant */
+        .visual-quadrant {
+            background-color: var(--secondary-dark);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quadrant-diagram {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2px;
+            height: 500px;
+            position: relative;
+        }
+
+        .quadrant-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .quadrant-box:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .quadrant-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+
+        .box-e { background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(34, 197, 94, 0.2)); }
+        .box-s { background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2)); }
+        .box-b { background: linear-gradient(135deg, rgba(74, 107, 255, 0.2), rgba(37, 99, 235, 0.2)); }
+        .box-i { background: linear-gradient(135deg, rgba(248, 113, 113, 0.2), rgba(239, 68, 68, 0.2)); }
+
+        .quadrant-letter {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .quadrant-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quadrant-desc {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Journey Path */
+        .journey-path {
+            margin: 4rem 0;
+            position: relative;
+        }
+
+        .path-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .path-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .path-step {
+            width: 200px;
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .path-step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Key Concepts */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .concept-card {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .concept-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .concept-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Actionable Advice */
+        .advice-section {
+            background-color: var(--secondary-dark);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .advice-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .advice-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .advice-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .advice-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .advice-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-dark);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .quadrant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quadrant-diagram {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+                height: auto;
+            }
+
+            .path-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .path-container::before {
+                width: 2px;
+                height: 100%;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                CASHFLOW Quadrant
+            </div>
+            <ul class="nav-links">
+                <li><a href="#quadrant">The Quadrant</a></li>
+                <li><a href="#concepts">Key Concepts</a></li>
+                <li><a href="#examples">Examples</a></li>
+                <li><a href="#advice">Actionable Advice</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Rich Dad's CASHFLOW Quadrant</h1>
+        <p>A Comprehensive Understanding of Robert T. Kiyosaki's Path to Financial Freedom</p>
+    </section>
+
+    <div class="container">
+        <section id="quadrant" class="quadrant-section">
+            <h2 class="section-title fade-in">The CASHFLOW Quadrant Explained</h2>
+            
+            <div class="visual-quadrant fade-in">
+                <div class="quadrant-diagram">
+                    <div class="quadrant-box box-e" onclick="showQuadrantDetails('E')">
+                        <div class="quadrant-letter">E</div>
+                        <div class="quadrant-name">Employee</div>
+                        <div class="quadrant-desc">Works for someone else, earns a salary or wage</div>
+                    </div>
+                    <div class="quadrant-box box-b" onclick="showQuadrantDetails('B')">
+                        <div class="quadrant-letter">B</div>
+                        <div class="quadrant-name">Business Owner</div>
+                        <div class="quadrant-desc">Owns a system or business that works for them</div>
+                    </div>
+                    <div class="quadrant-box box-s" onclick="showQuadrantDetails('S')">
+                        <div class="quadrant-letter">S</div>
+                        <div class="quadrant-name">Self-Employed</div>
+                        <div class="quadrant-desc">Owns a job or small business, works for themselves</div>
+                    </div>
+                    <div class="quadrant-box box-i" onclick="showQuadrantDetails('I')">
+                        <div class="quadrant-letter">I</div>
+                        <div class="quadrant-name">Investor</div>
+                        <div class="quadrant-desc">Money works for them through investments</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quadrant-grid">
+                <div class="quadrant-card fade-in">
+                    <div class="quadrant-header">
+                        <div class="quadrant-icon e-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h3 class="quadrant-title">Employee (E)</h3>
+                            <p class="quadrant-subtitle">Works for someone else</p>
+                        </div>
+                    </div>
+                    <div class="quadrant-details">
+                        <div class="detail-item"><strong>Mindset:</strong> Seeks job security, steady paycheck, benefits</div>
+                        <div class="detail-item"><strong>Examples:</strong> Teacher, office worker, government employee</div>
+                        <div class="detail-item"><strong>Challenges:</strong> Limited control over income, dependent on employer</div>
+                        <div class="detail-item"><strong>Advice:</strong> Build skills and financial education to move beyond this quadrant</div>
+                    </div>
+                </div>
+
+                <div class="quadrant-card fade-in">
+                    <div class="quadrant-header">
+                        <div class="quadrant-icon s-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3 class="quadrant-title">Self-Employed (S)</h3>
+                            <p class="quadrant-subtitle">Owns their job</p>
+                        </div>
+                    </div>
+                    <div class="quadrant-details">
+                        <div class="detail-item"><strong>Mindset:</strong> Values independence, owns their job</div>
+                        <div class="detail-item"><strong>Examples:</strong> Freelancers, doctors, lawyers, small shop owners</div>
+                        <div class="detail-item"><strong>Challenges:</strong> Income tied directly to personal effort and time; hard to scale</div>
+                        <div class="detail-item"><strong>Advice:</strong> Develop systems and delegate tasks to transition to Business Owner</div>
+                    </div>
+                </div>
+
+                <div class="quadrant-card fade-in">
+                    <div class="quadrant-header">
+                        <div class="quadrant-icon b-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <h3 class="quadrant-title">Business Owner (B)</h3>
+                            <p class="quadrant-subtitle">Owns a system</p>
+                        </div>
+                    </div>
+                    <div class="quadrant-details">
+                        <div class="detail-item"><strong>Mindset:</strong> Owns a system that generates income without their constant involvement</div>
+                        <div class="detail-item"><strong>Examples:</strong> Franchise owners, CEOs of companies with employees</div>
+                        <div class="detail-item"><strong>Advantages:</strong> Leverage others' time and skills, scalable income</div>
+                        <div class="detail-item"><strong>Advice:</strong> Focus on building and managing systems, hire competent people</div>
+                    </div>
+                </div>
+
+                <div class="quadrant-card fade-in">
+                    <div class="quadrant-header">
+                        <div class="quadrant-icon i-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h3 class="quadrant-title">Investor (I)</h3>
+                            <p class="quadrant-subtitle">Money works for them</p>
+                        </div>
+                    </div>
+                    <div class="quadrant-details">
+                        <div class="detail-item"><strong>Mindset:</strong> Makes money work for them through investments</div>
+                        <div class="detail-item"><strong>Examples:</strong> Stock market investors, real estate investors, venture capitalists</div>
+                        <div class="detail-item"><strong>Advantages:</strong> Passive income, wealth accumulation</div>
+                        <div class="detail-item"><strong>Advice:</strong> Educate yourself on investment strategies, take calculated risks</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="quadrant-section">
+            <h2 class="section-title fade-in">Journey Through the Quadrants</h2>
+            
+            <div class="journey-path fade-in">
+                <div class="path-container">
+                    <div class="path-step">
+                        <div class="step-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <h3 class="step-title">E to S</h3>
+                        <p class="step-desc">A graphic designer leaves a corporate job (E) to freelance (S)</p>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <h3 class="step-title">S to B</h3>
+                        <p class="step-desc">A freelance designer hires a team and creates a design agency (B)</p>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <h3 class="step-title">B to I</h3>
+                        <p class="step-desc">The agency owner invests profits into real estate or stocks (I)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="concepts" class="quadrant-section">
+            <h2 class="section-title fade-in">Key Concepts and Insights</h2>
+            
+            <div class="concepts-grid">
+                <div class="concept-card fade-in">
+                    <div class="concept-icon">
+                        <i class="fas fa-lock-open"></i>
+                    </div>
+                    <h3 class="concept-title">Financial Freedom</h3>
+                    <p class="concept-desc">Achieved by moving from E and S quadrants to B and I quadrants</p>
+                </div>
+                
+                <div class="concept-card fade-in">
+                    <div class="concept-icon">
+                        <i class="fas fa-lever"></i>
+                    </div>
+                    <h3 class="concept-title">Leverage</h3>
+                    <p class="concept-desc">The power of systems and money working for you rather than trading time for money</p>
+                </div>
+                
+                <div class="concept-card fade-in">
+                    <div class="concept-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="concept-title">Mindset Shift</h3>
+                    <p class="concept-desc">From job security to financial education and entrepreneurship</p>
+                </div>
+                
+                <div class="concept-card fade-in">
+                    <div class="concept-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="concept-title">Risk and Reward</h3>
+                    <p class="concept-desc">B and I quadrants involve more risk but offer greater rewards</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="advice" class="quadrant-section">
+            <h2 class="section-title fade-in">Actionable Advice from Kiyosaki's Perspective</h2>
+            
+            <div class="advice-section fade-in">
+                <div class="advice-list">
+                    <div class="advice-item">
+                        <div class="advice-number">1</div>
+                        <div class="advice-content">
+                            <h3>Educate Yourself Financially</h3>
+                            <p>Read books, attend seminars, and learn about money management, investing, and business.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advice-item">
+                        <div class="advice-number">2</div>
+                        <div class="advice-content">
+                            <h3>Assess Your Current Quadrant</h3>
+                            <p>Identify where you are and where you want to be.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advice-item">
+                        <div class="advice-number">3</div>
+                        <div class="advice-content">
+                            <h3>Start Small in B and I Quadrants</h3>
+                            <p>Begin building a business system or invest small amounts to gain experience.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advice-item">
+                        <div class="advice-number">4</div>
+                        <div class="advice-content">
+                            <h3>Build Multiple Income Streams</h3>
+                            <p>Don't rely solely on a paycheck; create passive income sources.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advice-item">
+                        <div class="advice-number">5</div>
+                        <div class="advice-content">
+                            <h3>Develop an Entrepreneurial Mindset</h3>
+                            <p>Embrace risk, innovation, and continuous learning.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advice-item">
+                        <div class="advice-number">6</div>
+                        <div class="advice-content">
+                            <h3>Network with Like-Minded People</h3>
+                            <p>Surround yourself with entrepreneurs and investors to learn and grow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quadrant-section">
+            <h2 class="section-title fade-in">Summary</h2>
+            <div class="advice-section fade-in">
+                <p style="font-size: 1.1rem; line-height: 1.8; text-align: center; max-width: 900px; margin: 0 auto;">
+                    Robert Kiyosaki's Rich Dad's CASHFLOW Quadrant encourages individuals to understand the different ways of earning income and to strategically move towards owning businesses and investments. This shift requires education, mindset change, and taking calculated risks but ultimately leads to financial independence and wealth creation.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; text-align: center; max-width: 900px; margin: 2rem auto 0; color: var(--accent-light);">
+                    If you want to transform your financial life, start by identifying your current quadrant, educate yourself, and take deliberate steps toward building systems and investments that generate passive income.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>A comprehensive guide to Robert T. Kiyosaki's CASHFLOW Quadrant concept for achieving financial freedom.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Rich Dad's Book</a></li>
+                        <li><a href="#">Financial Education</a></li>
+                        <li><a href="#">Investment Strategies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 CASHFLOW Quadrant Guide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Interactive quadrant details
+        function showQuadrantDetails(quadrant) {
+            const details = {
+                'E': {
+                    title: 'Employee Quadrant',
+                    description: 'You work for someone else and trade your time for money. This is the most common quadrant but offers limited financial freedom.',
+                    nextStep: 'To move forward, focus on developing skills that can be monetized independently.'
+                },
+                'S': {
+                    title: 'Self-Employed Quadrant',
+                    description: 'You own your job but still trade time for money. You have more control but your income is tied to your active work.',
+                    nextStep: 'To scale, create systems that can run without your constant involvement.'
+                },
+                'B': {
+                    title: 'Business Owner Quadrant',
+                    description: 'You own a system that works for you. You leverage other people\'s time and skills to generate income.',
+                    nextStep: 'Focus on optimizing your systems and consider investing excess cash flow.'
+                },
+                'I': {
+                    title: 'Investor Quadrant',
+                    description: 'Your money works for you. This is the ultimate goal for financial freedom through passive income.',
+                    nextStep: 'Continue educating yourself and diversifying your investment portfolio.'
+                }
+            };
+
+            const detail = details[quadrant];
+            if (detail) {
+                // Create a modal or popup to show details
+                console.log(detail);
+                // In a real implementation, you would create a modal here
+            }
+        }
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Add hover effect to quadrant boxes
+        document.querySelectorAll('.quadrant-box').forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 10px 30px rgba(74, 107, 255, 0.3)';
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
